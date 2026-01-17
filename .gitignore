@@ -7,5 +7,10 @@ docs/*.js
 site/
 
 # nixago: ignore-linked-files
+/.prettierignore
+/.prettierrc.json
+/lefthook.yml
+/.justfile
+/.conform.yaml
 .conform.yaml
 lefthook.yml

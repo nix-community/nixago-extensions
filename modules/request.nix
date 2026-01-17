@@ -1,19 +1,17 @@
 /*
-This module holds the main data structure that's used when handling a
-"request" from the user to generate a configuration file.
+  This module holds the main data structure that's used when handling a
+  "request" from the user to generate a configuration file.
 */
-{
-  lib,
-  config,
-  engines,
-  ...
+{ lib
+, config
+, engines
+, ...
 }:
 with lib; let
-  hook = types.submodule ({
-    config,
-    lib,
-    ...
-  }: {
+  hook = types.submodule ({ config
+                          , lib
+                          , ...
+                          }: {
     options = {
       # TODO: Make this a list
       extra = mkOption {
@@ -28,7 +26,8 @@ with lib; let
       };
     };
   });
-in {
+in
+{
   freeformType = types.anything;
 
   options = {
@@ -39,7 +38,7 @@ in {
     engine = mkOption {
       type = types.functionTo types.package;
       description = "The engine to use for generating the derivation";
-      default = engines.nix {};
+      default = engines.nix { };
     };
     format = mkOption {
       type = types.str;
@@ -48,13 +47,13 @@ in {
         let
           parts = splitString "." config.output;
         in
-          builtins.elemAt parts ((builtins.length parts) - 1)
+        builtins.elemAt parts ((builtins.length parts) - 1)
       );
     };
     hook = mkOption {
       type = hook;
       description = "Additional options for controlling hook generation";
-      default = {};
+      default = { };
     };
     apply = mkOption {
       type = types.functionTo types.anything;

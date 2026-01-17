@@ -30,13 +30,13 @@ var hljs = (function () {
       e
     );
   }
-  (e.exports = t), (e.exports.default = t);
+  ((e.exports = t), (e.exports.default = t));
   var n = e.exports;
   class i {
     constructor(e) {
-      void 0 === e.data && (e.data = {}),
+      (void 0 === e.data && (e.data = {}),
         (this.data = e.data),
-        (this.isMatchIgnored = !1);
+        (this.isMatchIgnored = !1));
     }
     ignoreMatch() {
       this.isMatchIgnored = !0;
@@ -63,7 +63,7 @@ var hljs = (function () {
   const o = (e) => !!e.kind;
   class a {
     constructor(e, t) {
-      (this.buffer = ""), (this.classPrefix = t.classPrefix), e.walk(this);
+      ((this.buffer = ""), (this.classPrefix = t.classPrefix), e.walk(this));
     }
     addText(e) {
       this.buffer += r(e);
@@ -71,7 +71,7 @@ var hljs = (function () {
     openNode(e) {
       if (!o(e)) return;
       let t = e.kind;
-      (t = e.sublanguage
+      ((t = e.sublanguage
         ? "language-" + t
         : ((e, { prefix: t }) => {
             if (e.includes(".")) {
@@ -83,7 +83,7 @@ var hljs = (function () {
             }
             return `${t}${e}`;
           })(t, { prefix: this.classPrefix })),
-        this.span(t);
+        this.span(t));
     }
     closeNode(e) {
       o(e) && (this.buffer += "</span>");
@@ -97,10 +97,10 @@ var hljs = (function () {
   }
   class c {
     constructor() {
-      (this.rootNode = {
+      ((this.rootNode = {
         children: [],
       }),
-        (this.stack = [this.rootNode]);
+        (this.stack = [this.rootNode]));
     }
     get top() {
       return this.stack[this.stack.length - 1];
@@ -113,7 +113,7 @@ var hljs = (function () {
     }
     openNode(e) {
       const t = { kind: e, children: [] };
-      this.add(t), this.stack.push(t);
+      (this.add(t), this.stack.push(t));
     }
     closeNode() {
       if (this.stack.length > 1) return this.stack.pop();
@@ -150,7 +150,7 @@ var hljs = (function () {
   }
   class l extends c {
     constructor(e) {
-      super(), (this.options = e);
+      (super(), (this.options = e));
     }
     addKeyword(e, t) {
       "" !== e && (this.openNode(t), this.addText(e), this.closeNode());
@@ -160,7 +160,7 @@ var hljs = (function () {
     }
     addSublanguage(e, t) {
       const n = e.root;
-      (n.kind = t), (n.sublanguage = !0), this.add(n);
+      ((n.kind = t), (n.sublanguage = !0), this.add(n));
     }
     toHTML() {
       return new a(this, this.options).value();
@@ -211,11 +211,11 @@ var hljs = (function () {
             r += i;
             break;
           }
-          (r += i.substring(0, e.index)),
+          ((r += i.substring(0, e.index)),
             (i = i.substring(e.index + e[0].length)),
             "\\" === e[0][0] && e[1]
               ? (r += "\\" + (Number(e[1]) + t))
-              : ((r += e[0]), "(" === e[0] && n++);
+              : ((r += e[0]), "(" === e[0] && n++));
         }
         return r;
       })
@@ -269,7 +269,7 @@ var hljs = (function () {
         "on",
         /[A-Za-z]+['](d|ve|re|ll|t|s|n)/,
         /[A-Za-z]+[-][a-z]+/,
-        /[A-Za-z][a-z]{2,}/
+        /[A-Za-z][a-z]{2,}/,
       );
       return (
         i.contains.push({
@@ -305,7 +305,7 @@ var hljs = (function () {
               0 !== e.index && t.ignoreMatch();
             },
           },
-          e
+          e,
         )
       );
     },
@@ -377,7 +377,7 @@ var hljs = (function () {
     if (e.match) {
       if (e.begin || e.end)
         throw Error("begin & end are not supported with match");
-      (e.begin = e.match), delete e.match;
+      ((e.begin = e.match), delete e.match);
     }
   }
   function H(e, t) {
@@ -387,7 +387,7 @@ var hljs = (function () {
       if (!e.beforeMatch) return;
       if (e.starts) throw Error("beforeMatch cannot be used with starts");
       const n = Object.assign({}, e);
-      Object.keys(e).forEach((t) => {
+      (Object.keys(e).forEach((t) => {
         delete e[t];
       }),
         (e.keywords = n.keywords),
@@ -397,7 +397,7 @@ var hljs = (function () {
           contains: [Object.assign(n, { endsParent: !0 })],
         }),
         (e.relevance = 0),
-        delete n.beforeMatch;
+        delete n.beforeMatch);
     },
     C = [
       "of",
@@ -418,18 +418,18 @@ var hljs = (function () {
       "string" == typeof e
         ? r(n, e.split(" "))
         : Array.isArray(e)
-        ? r(n, e)
-        : Object.keys(e).forEach((n) => {
-            Object.assign(i, $(e[n], t, n));
-          }),
+          ? r(n, e)
+          : Object.keys(e).forEach((n) => {
+              Object.assign(i, $(e[n], t, n));
+            }),
       i
     );
     function r(e, n) {
-      t && (n = n.map((e) => e.toLowerCase())),
+      (t && (n = n.map((e) => e.toLowerCase())),
         n.forEach((t) => {
           const n = t.split("|");
           i[n[0]] = [e, U(n[0], n[1])];
-        });
+        }));
     }
   }
   function U(e, t) {
@@ -453,11 +453,11 @@ var hljs = (function () {
       s = {},
       o = {};
     for (let e = 1; e <= t.length; e++)
-      (o[e + i] = r[e]), (s[e + i] = !0), (i += b(t[e - 1]));
-    (e[n] = o), (e[n]._emit = s), (e[n]._multi = !0);
+      ((o[e + i] = r[e]), (s[e + i] = !0), (i += b(t[e - 1])));
+    ((e[n] = o), (e[n]._emit = s), (e[n]._multi = !0));
   }
   function F(e) {
-    ((e) => {
+    (((e) => {
       e.scope &&
         "object" == typeof e.scope &&
         null !== e.scope &&
@@ -472,32 +472,30 @@ var hljs = (function () {
         if (Array.isArray(e.begin)) {
           if (e.skip || e.excludeBegin || e.returnBegin)
             throw (
-              (K(
-                "skip, excludeBegin, returnBegin not compatible with beginScope: {}"
+              K(
+                "skip, excludeBegin, returnBegin not compatible with beginScope: {}",
               ),
-              G)
+              G
             );
           if ("object" != typeof e.beginScope || null === e.beginScope)
             throw (K("beginScope must be object"), G);
-          Z(e, e.begin, { key: "beginScope" }),
-            (e.begin = E(e.begin, { joinWith: "" }));
+          (Z(e, e.begin, { key: "beginScope" }),
+            (e.begin = E(e.begin, { joinWith: "" })));
         }
       })(e),
       ((e) => {
         if (Array.isArray(e.end)) {
           if (e.skip || e.excludeEnd || e.returnEnd)
             throw (
-              (K(
-                "skip, excludeEnd, returnEnd not compatible with endScope: {}"
-              ),
-              G)
+              K("skip, excludeEnd, returnEnd not compatible with endScope: {}"),
+              G
             );
           if ("object" != typeof e.endScope || null === e.endScope)
             throw (K("endScope must be object"), G);
-          Z(e, e.end, { key: "endScope" }),
-            (e.end = E(e.end, { joinWith: "" }));
+          (Z(e, e.end, { key: "endScope" }),
+            (e.end = E(e.end, { joinWith: "" })));
         }
-      })(e);
+      })(e));
   }
   function V(e) {
     function t(t, n) {
@@ -506,26 +504,27 @@ var hljs = (function () {
         "m" +
           (e.case_insensitive ? "i" : "") +
           (e.unicodeRegex ? "u" : "") +
-          (n ? "g" : "")
+          (n ? "g" : ""),
       );
     }
     class n {
       constructor() {
-        (this.matchIndexes = {}),
+        ((this.matchIndexes = {}),
           (this.regexes = []),
           (this.matchAt = 1),
-          (this.position = 0);
+          (this.position = 0));
       }
       addRule(e, t) {
-        (t.position = this.position++),
+        ((t.position = this.position++),
           (this.matchIndexes[this.matchAt] = t),
           this.regexes.push([t, e]),
-          (this.matchAt += b(e) + 1);
+          (this.matchAt += b(e) + 1));
       }
       compile() {
         0 === this.regexes.length && (this.exec = () => null);
         const e = this.regexes.map((e) => e[1]);
-        (this.matcherRe = t(E(e, { joinWith: "|" }), !0)), (this.lastIndex = 0);
+        ((this.matcherRe = t(E(e, { joinWith: "|" }), !0)),
+          (this.lastIndex = 0));
       }
       exec(e) {
         this.matcherRe.lastIndex = this.lastIndex;
@@ -533,16 +532,16 @@ var hljs = (function () {
         if (!t) return null;
         const n = t.findIndex((e, t) => t > 0 && void 0 !== e),
           i = this.matchIndexes[n];
-        return t.splice(0, n), Object.assign(t, i);
+        return (t.splice(0, n), Object.assign(t, i));
       }
     }
     class i {
       constructor() {
-        (this.rules = []),
+        ((this.rules = []),
           (this.multiRegexes = []),
           (this.count = 0),
           (this.lastIndex = 0),
-          (this.regexIndex = 0);
+          (this.regexIndex = 0));
       }
       getMatcher(e) {
         if (this.multiRegexes[e]) return this.multiRegexes[e];
@@ -561,7 +560,7 @@ var hljs = (function () {
         this.regexIndex = 0;
       }
       addRule(e, t) {
-        this.rules.push([e, t]), "begin" === t.type && this.count++;
+        (this.rules.push([e, t]), "begin" === t.type && this.count++);
       }
       exec(e) {
         const t = this.getMatcher(this.regexIndex);
@@ -571,7 +570,7 @@ var hljs = (function () {
           if (n && n.index === this.lastIndex);
           else {
             const t = this.getMatcher(0);
-            (t.lastIndex = this.lastIndex + 1), (n = t.exec(e));
+            ((t.lastIndex = this.lastIndex + 1), (n = t.exec(e)));
           }
         return (
           n &&
@@ -586,18 +585,18 @@ var hljs = (function () {
       e.contains && e.contains.includes("self"))
     )
       throw Error(
-        "ERR: contains `self` is not supported at the top-level of a language.  See documentation."
+        "ERR: contains `self` is not supported at the top-level of a language.  See documentation.",
       );
     return (
       (e.classNameAliases = s(e.classNameAliases || {})),
       (function n(r, o) {
         const a = r;
         if (r.isCompiled) return a;
-        [T, D, F, P].forEach((e) => e(r, o)),
+        ([T, D, F, P].forEach((e) => e(r, o)),
           e.compilerExtensions.forEach((e) => e(r, o)),
           (r.__beforeBegin = null),
           [L, B, H].forEach((e) => e(r, o)),
-          (r.isCompiled = !0);
+          (r.isCompiled = !0));
         let c = null;
         return (
           "object" == typeof r.keywords &&
@@ -630,20 +629,20 @@ var hljs = (function () {
                       {
                         variants: null,
                       },
-                      t
-                    )
+                      t,
+                    ),
                   )),
                 e.cachedVariants
                   ? e.cachedVariants
                   : q(e)
-                  ? s(e, {
-                      starts: e.starts ? s(e.starts) : null,
-                    })
-                  : Object.isFrozen(e)
-                  ? s(e)
-                  : e
-              ))("self" === e ? r : e)
-            )
+                    ? s(e, {
+                        starts: e.starts ? s(e.starts) : null,
+                      })
+                    : Object.isFrozen(e)
+                      ? s(e)
+                      : e
+              ))("self" === e ? r : e),
+            ),
           )),
           r.contains.forEach((e) => {
             n(e, a);
@@ -653,7 +652,7 @@ var hljs = (function () {
             const t = new i();
             return (
               e.contains.forEach((e) =>
-                t.addRule(e.begin, { rule: e, type: "begin" })
+                t.addRule(e.begin, { rule: e, type: "begin" }),
               ),
               e.terminatorEnd && t.addRule(e.terminatorEnd, { type: "end" }),
               e.illegal && t.addRule(e.illegal, { type: "illegal" }),
@@ -670,7 +669,7 @@ var hljs = (function () {
   }
   class J extends Error {
     constructor(e, t) {
-      super(e), (this.name = "HTMLInjectionError"), (this.html = t);
+      (super(e), (this.name = "HTMLInjectionError"), (this.html = t));
     }
   }
   const Y = r,
@@ -704,20 +703,20 @@ var hljs = (function () {
     function m(e, t, n) {
       let i = "",
         r = "";
-      "object" == typeof t
+      ("object" == typeof t
         ? ((i = e), (n = t.ignoreIllegals), (r = t.language))
         : (X("10.7.0", "highlight(lang, code, ...args) has been deprecated."),
           X(
             "10.7.0",
-            "Please use highlight(code, options) instead.\nhttps://github.com/highlightjs/highlight.js/issues/2277"
+            "Please use highlight(code, options) instead.\nhttps://github.com/highlightjs/highlight.js/issues/2277",
           ),
           (r = e),
           (i = t)),
-        void 0 === n && (n = !0);
+        void 0 === n && (n = !0));
       const s = { code: i, language: r };
       N("before:highlight", s);
       const o = s.result ? s.result : E(s.language, s.code, n);
-      return (o.code = s.code), N("after:highlight", o), o;
+      return ((o.code = s.code), N("after:highlight", o), o);
     }
     function E(e, n, r, s) {
       const c = Object.create(null);
@@ -746,26 +745,27 @@ var hljs = (function () {
               M.addKeyword(t[0], n);
             }
           } else n += t[0];
-          (e = O.keywordPatternRe.lastIndex), (t = O.keywordPatternRe.exec(S));
+          ((e = O.keywordPatternRe.lastIndex),
+            (t = O.keywordPatternRe.exec(S)));
         }
         var i;
-        (n += S.substr(e)), M.addText(n);
+        ((n += S.substr(e)), M.addText(n));
       }
       function d() {
-        null != O.subLanguage
+        (null != O.subLanguage
           ? (() => {
               if ("" === S) return;
               let e = null;
               if ("string" == typeof O.subLanguage) {
                 if (!t[O.subLanguage]) return void M.addText(S);
-                (e = E(O.subLanguage, S, !0, N[O.subLanguage])),
-                  (N[O.subLanguage] = e._top);
+                ((e = E(O.subLanguage, S, !0, N[O.subLanguage])),
+                  (N[O.subLanguage] = e._top));
               } else e = x(S, O.subLanguage.length ? O.subLanguage : null);
-              O.relevance > 0 && (R += e.relevance),
-                M.addSublanguage(e._emitter, e.language);
+              (O.relevance > 0 && (R += e.relevance),
+                M.addSublanguage(e._emitter, e.language));
             })()
           : l(),
-          (S = "");
+          (S = ""));
       }
       function u(e, t) {
         let n = 1;
@@ -777,7 +777,7 @@ var hljs = (function () {
           }
           const i = y.classNameAliases[e[n]] || e[n],
             r = t[n];
-          i ? M.addKeyword(r, i) : ((S = r), l(), (S = "")), n++;
+          (i ? M.addKeyword(r, i) : ((S = r), l(), (S = "")), n++);
         }
       }
       function h(e, t) {
@@ -789,7 +789,7 @@ var hljs = (function () {
             (e.beginScope._wrap
               ? (M.addKeyword(
                   S,
-                  y.classNameAliases[e.beginScope._wrap] || e.beginScope._wrap
+                  y.classNameAliases[e.beginScope._wrap] || e.beginScope._wrap,
                 ),
                 (S = ""))
               : e.beginScope._multi && (u(e.beginScope, t), (S = ""))),
@@ -809,7 +809,7 @@ var hljs = (function () {
         if (r) {
           if (e["on:end"]) {
             const n = new i(e);
-            e["on:end"](t, n), n.isMatchIgnored && (r = !1);
+            (e["on:end"](t, n), n.isMatchIgnored && (r = !1));
           }
           if (r) {
             for (; e.endsParent && e.parent; ) e = e.parent;
@@ -830,23 +830,23 @@ var hljs = (function () {
         O.endScope && O.endScope._wrap
           ? (d(), M.addKeyword(t, O.endScope._wrap))
           : O.endScope && O.endScope._multi
-          ? (d(), u(O.endScope, e))
-          : s.skip
-          ? (S += t)
-          : (s.returnEnd || s.excludeEnd || (S += t),
-            d(),
-            s.excludeEnd && (S = t));
+            ? (d(), u(O.endScope, e))
+            : s.skip
+              ? (S += t)
+              : (s.returnEnd || s.excludeEnd || (S += t),
+                d(),
+                s.excludeEnd && (S = t));
         do {
-          O.scope && M.closeNode(),
+          (O.scope && M.closeNode(),
             O.skip || O.subLanguage || (R += O.relevance),
-            (O = O.parent);
+            (O = O.parent));
         } while (O !== r.parent);
-        return r.starts && h(r.starts, e), s.returnEnd ? 0 : t.length;
+        return (r.starts && h(r.starts, e), s.returnEnd ? 0 : t.length);
       }
       let m = {};
       function w(t, s) {
         const a = s && s[0];
-        if (((S += t), null == a)) return d(), 0;
+        if (((S += t), null == a)) return (d(), 0);
         if (
           "begin" === m.type &&
           "end" === s.type &&
@@ -883,7 +883,7 @@ var hljs = (function () {
               a +
               '" for mode "' +
               (O.scope || "<unnamed>") +
-              '"'
+              '"',
           );
           throw ((e.mode = O), e);
         }
@@ -894,9 +894,9 @@ var hljs = (function () {
         if ("illegal" === s.type && "" === a) return 1;
         if (A > 1e5 && A > 3 * s.index)
           throw Error(
-            "potential infinite loop, way more iterations than matches"
+            "potential infinite loop, way more iterations than matches",
           );
-        return (S += a), a.length;
+        return ((S += a), a.length);
       }
       const y = k(e);
       if (!y)
@@ -918,9 +918,9 @@ var hljs = (function () {
         I = !1;
       try {
         for (O.matcher.considerAll(); ; ) {
-          A++,
+          (A++,
             I ? (I = !1) : O.matcher.considerAll(),
-            (O.matcher.lastIndex = j);
+            (O.matcher.lastIndex = j));
           const e = O.matcher.exec(n);
           if (!e) break;
           const t = w(n.substring(j, e.index), e);
@@ -979,7 +979,7 @@ var hljs = (function () {
             _top: c,
             _emitter: new g.__emitter(g),
           };
-          return t._emitter.addText(e), t;
+          return (t._emitter.addText(e), t);
         })(e),
         r = n
           .filter(k)
@@ -996,7 +996,7 @@ var hljs = (function () {
         }),
         [o, a] = s,
         l = o;
-      return (l.secondBest = a), l;
+      return ((l.secondBest = a), l);
     }
     function w(e) {
       let t = null;
@@ -1021,10 +1021,10 @@ var hljs = (function () {
         e.children.length > 0 &&
           (g.ignoreUnescapedHTML ||
             (console.warn(
-              "One of your code blocks includes unescaped HTML. This is a potentially serious security risk."
+              "One of your code blocks includes unescaped HTML. This is a potentially serious security risk.",
             ),
             console.warn(
-              "https://github.com/highlightjs/highlight.js/wiki/security"
+              "https://github.com/highlightjs/highlight.js/wiki/security",
             ),
             console.warn("The element with unescaped HTML:"),
             console.warn(e)),
@@ -1032,15 +1032,15 @@ var hljs = (function () {
       )
         throw new J(
           "One of your code blocks includes unescaped HTML.",
-          e.innerHTML
+          e.innerHTML,
         );
       t = e;
       const i = t.textContent,
         s = n ? m(i, { language: n, ignoreIllegals: !0 }) : x(i);
-      (e.innerHTML = s.value),
+      ((e.innerHTML = s.value),
         ((e, t, n) => {
           const i = (t && r[t]) || n;
-          e.classList.add("hljs"), e.classList.add("language-" + i);
+          (e.classList.add("hljs"), e.classList.add("language-" + i));
         })(e, n, s.language),
         (e.result = {
           language: s.language,
@@ -1052,7 +1052,7 @@ var hljs = (function () {
             language: s.secondBest.language,
             relevance: s.secondBest.relevance,
           }),
-        N("after:highlightElement", { el: e, result: s, text: i });
+        N("after:highlightElement", { el: e, result: s, text: i }));
     }
     let y = !1;
     function _() {
@@ -1061,13 +1061,13 @@ var hljs = (function () {
         : (y = !0);
     }
     function k(e) {
-      return (e = (e || "").toLowerCase()), t[e] || t[r[e]];
+      return ((e = (e || "").toLowerCase()), t[e] || t[r[e]]);
     }
     function v(e, { languageName: t }) {
-      "string" == typeof e && (e = [e]),
+      ("string" == typeof e && (e = [e]),
         e.forEach((e) => {
           r[e.toLowerCase()] = t;
-        });
+        }));
     }
     function O(e) {
       const t = k(e);
@@ -1079,14 +1079,14 @@ var hljs = (function () {
         e[n] && e[n](t);
       });
     }
-    "undefined" != typeof window &&
+    ("undefined" != typeof window &&
       window.addEventListener &&
       window.addEventListener(
         "DOMContentLoaded",
         () => {
           y && _();
         },
-        !1
+        !1,
       ),
       Object.assign(e, {
         highlight: m,
@@ -1102,18 +1102,18 @@ var hljs = (function () {
           g = Q(g, e);
         },
         initHighlighting: () => {
-          _(),
+          (_(),
             X(
               "10.6.0",
-              "initHighlighting() deprecated.  Use highlightAll() now."
-            );
+              "initHighlighting() deprecated.  Use highlightAll() now.",
+            ));
         },
         initHighlightingOnLoad: () => {
-          _(),
+          (_(),
             X(
               "10.6.0",
-              "initHighlightingOnLoad() deprecated.  Use highlightAll() now."
-            );
+              "initHighlightingOnLoad() deprecated.  Use highlightAll() now.",
+            ));
         },
         registerLanguage: (n, i) => {
           let r = null;
@@ -1124,21 +1124,21 @@ var hljs = (function () {
               (K(
                 "Language definition for '{}' could not be registered.".replace(
                   "{}",
-                  n
-                )
+                  n,
+                ),
               ),
               !o)
             )
               throw e;
-            K(e), (r = c);
+            (K(e), (r = c));
           }
-          r.name || (r.name = n),
+          (r.name || (r.name = n),
             (t[n] = r),
             (r.rawDefinition = i.bind(null, e)),
             r.aliases &&
               v(r.aliases, {
                 languageName: n,
-              });
+              }));
         },
         unregisterLanguage: (e) => {
           delete t[e];
@@ -1150,8 +1150,8 @@ var hljs = (function () {
         autoDetection: O,
         inherit: Q,
         addPlugin: (e) => {
-          ((e) => {
-            e["before:highlightBlock"] &&
+          (((e) => {
+            (e["before:highlightBlock"] &&
               !e["before:highlightElement"] &&
               (e["before:highlightElement"] = (t) => {
                 e["before:highlightBlock"](Object.assign({ block: t.el }, t));
@@ -1160,9 +1160,9 @@ var hljs = (function () {
                 !e["after:highlightElement"] &&
                 (e["after:highlightElement"] = (t) => {
                   e["after:highlightBlock"](Object.assign({ block: t.el }, t));
-                });
+                }));
           })(e),
-            s.push(e);
+            s.push(e));
         },
       }),
       (e.debugMode = () => {
@@ -1178,9 +1178,9 @@ var hljs = (function () {
         either: p,
         optional: h,
         anyNumberOfTimes: u,
-      });
+      }));
     for (const e in A) "object" == typeof A[e] && n(A[e]);
-    return Object.assign(e, A), e;
+    return (Object.assign(e, A), e);
   })({});
   return te;
 })();
@@ -1660,7 +1660,7 @@ var hljs = (function () {
             {
               begin: n.concat(
                 /<<[-~]?'?/,
-                n.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+                n.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/),
               ),
               contains: [
                 e.END_SAME_AS_BEGIN({
@@ -1784,7 +1784,7 @@ var hljs = (function () {
             relevance: 0,
           },
         ].concat(t, b);
-      (l.contains = u), (_.contains = u);
+      ((l.contains = u), (_.contains = u));
       const w = [
         { begin: /^\s*=>/, starts: { end: "$", contains: u } },
         {

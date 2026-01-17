@@ -1,7 +1,7 @@
 {
   name = "yaml";
   expected = ./expected.yml;
-  args = {};
+  args = { };
   request = {
     format = "yaml";
     output = "test.yaml";

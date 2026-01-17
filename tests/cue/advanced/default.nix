@@ -2,7 +2,7 @@
   name = "advanced";
   expected = ./expected.txt;
   args = {
-    files = [./template.cue];
+    files = [ ./template.cue ];
     flags = {
       expression = "rendered";
     };

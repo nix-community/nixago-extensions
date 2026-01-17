@@ -1,7 +1,7 @@
 {
   name = "ini";
   expected = ./expected.ini;
-  args = {};
+  args = { };
   request = {
     format = "ini";
     output = "test.ini";

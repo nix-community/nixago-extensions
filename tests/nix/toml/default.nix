@@ -1,7 +1,7 @@
 {
   name = "toml";
   expected = ./expected.toml;
-  args = {};
+  args = { };
   request = {
     format = "toml";
     output = "test.toml";

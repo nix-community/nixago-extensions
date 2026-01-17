@@ -1,7 +1,7 @@
 {
   name = "json";
   expected = ./expected.json;
-  args = {};
+  args = { };
   request = {
     format = "json";
     output = "test.json";

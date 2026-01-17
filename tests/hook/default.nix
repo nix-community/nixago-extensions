@@ -1,8 +1,9 @@
-{
-  pkgs,
-  lib,
-  engines,
-}: let
+{ pkgs
+, lib
+, engines
+,
+}:
+let
   linkRequest = {
     format = "json";
     output = "test.json";
@@ -25,7 +26,7 @@
   linkHook = pkgs.writeShellScript "link" (lib.make linkRequest).shellHook;
   copyHook = pkgs.writeShellScript "copy" (lib.make copyRequest).shellHook;
 in
-  pkgs.runCommand "test.hook" {buildInputs = [pkgs.gitMinimal];}
+pkgs.runCommand "test.hook" { buildInputs = [ pkgs.gitMinimal ]; }
   ''
     git init
 

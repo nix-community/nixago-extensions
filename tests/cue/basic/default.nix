@@ -2,7 +2,7 @@
   name = "basic";
   expected = ./expected.yml;
   args = {
-    files = [./template.cue];
+    files = [ ./template.cue ];
   };
   request = {
     format = "yaml";
