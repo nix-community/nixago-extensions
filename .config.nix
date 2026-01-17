@@ -2,7 +2,8 @@
   exts,
   system,
   tools,
-}: let
+}:
+let
   colors = {
     black = "#000000";
     blue = "#1565C0";
@@ -147,7 +148,9 @@
   # Conform
   conform = {
     commit = {
-      header = {length = 89;};
+      header = {
+        length = 89;
+      };
       conventional = {
         types = [
           "build"
@@ -173,29 +176,36 @@
   };
 
   # Just
-  just = {
-    tasks = {
-      check = [
-        "@${tools.nixpkgs-fmt.exe} --check flake.nix $(git ls-files '**/*.nix')"
-        "@${tools.prettier.exe} --check ."
-        "@${tools.typos.exe}"
-        "@nix flake check"
-      ];
-      check-docs = [
-        "@${tools.typos.exe}"
-      ];
-      make-docs = [
-        "@rm -rf docs/book"
-        "@rm -rf docs/*.js"
-        "@cd docs && mdbook-mermaid install"
-        "@cd docs && mdbook build"
-      ];
-      fmt = [
-        "@${tools.nixpkgs-fmt.exe} flake.nix $(git ls-files '**/*.nix')"
-        "@${tools.prettier.exe} -w ."
-      ];
+  just =
+    let
+      typosConfig = builtins.toFile ".typos.toml" ''
+        [default.extend-words]
+        "uage" = "uage"
+      '';
+    in
+    {
+      tasks = {
+        check = [
+          "@${tools.nixpkgs-fmt.exe} --check flake.nix $(git ls-files '**/*.nix')"
+          "@${tools.prettier.exe} --check ."
+          "@${tools.typos.exe} --config ${typosConfig}"
+          "@nix flake check"
+        ];
+        check-docs = [
+          "@${tools.typos.exe} --config ${typosConfig}"
+        ];
+        make-docs = [
+          "@rm -rf docs/book"
+          "@rm -rf docs/*.js"
+          "@cd docs && mdbook-mermaid install"
+          "@cd docs && mdbook build"
+        ];
+        fmt = [
+          "@${tools.nixpkgs-fmt.exe} flake.nix $(git ls-files '**/*.nix')"
+          "@${tools.prettier.exe} -w ."
+        ];
+      };
     };
-  };
 
   # Lefthook
   lefthook = {
@@ -240,7 +250,8 @@
     ];
     type = "ignore";
   };
-in [
+in
+[
   (exts.ghsettings.${system} github)
   (exts.conform.${system} conform)
   (exts.just.${system} just)
